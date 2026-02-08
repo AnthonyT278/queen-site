@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Queen!</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Lato:wght@300;400&family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #d4af37; /* Gold */
+            --secondary-color: #1a1a2e; /* Dark Royal Blue */
+            --accent-color: #ff007f; /* Royal Pink */
+            --text-color: #f0f0f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: radial-gradient(circle, #2b2b52 0%, #1a1a2e 100%);
+            color: var(--text-color);
+            font-family: 'Lato', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Background Canvas for Confetti */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        /* Header Section */
+        header {
+            text-align: center;
+            padding: 50px 20px;
+            animation: fadeInDown 1.5s ease;
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 5rem;
+            color: var(--primary-color);
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #a0a0c0;
+        }
+
+        /* Main Card Container */
+        .card-container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border: 2px solid var(--primary-color);
+            text-align: center;
+            animation: floatUp 1.5s ease;
+            position: relative;
+        }
+
+        .queen-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            animation: spin 10s linear infinite;
+        }
+
+        .birthday-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: var(--accent-color);
+            margin: 20px 0;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.3);
+        }
+
+        .message {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            color: #ddd;
+        }
+
+        .personal-note-section {
+            background: rgba(0,0,0,0.3);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+            text-align: left;
+        }
+
+        .personal-note-section h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 100px;
+            background: #1a1a2e;
+            color: white;
+            border: 1px solid var(--primary-color);
+            border-radius: 5px;
+            padding: 10px;
+            font-family: 'Lato', sans-serif;
+            resize: none;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 10px 25px;
+            background-color: var(--primary-color);
+            color: #1a1a2e;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px var(--primary-color);
+        }
+
+        /* Photo Gallery */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 15px;
+            margin-top: 40px;
+        }
+
+        .photo-frame {
+            width: 100%;
+            aspect-ratio: 1;
+            background: #ddd;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 3px solid var(--primary-color);
+            box-shadow: 3px 3px 10px rgba(0,0,0,0.3);
+            transition: transform 0.3s;
+        }
+        
+        .photo-frame:hover {
+            transform: scale(1.1) rotate(5deg);
+            z-index: 10;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: auto;
+            padding: 30px;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* Animations */
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(50px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes fadeInDown {
+            0% { transform: translateY(-50px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            h1 { font-size: 3.5rem; }
+            .birthday-text { font-size: 2.5rem; }
+            .card-container { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="confetti-canvas"></canvas>
+
+    <header>
+        <h1>BIRTHDAY PARTY</h1>
+        <div class="subtitle">A Celebration for the Royal One</div>
+    </header>
+
+    <div class="card-container">
+        <div class="queen-icon">👑</div>
+        <div class="birthday-text">Happy Birthday Queen!</div>
+        
+        <p class="message">
+            On this special day, I want you to remember just how regal you are. 
+            Your smile is a crown that fits you perfectly, and your kindness rules 
+            over everything you do. Thank you for being my queen, my best friend, 
+            and my everything.
+        </p>
+
+        <div class="personal-note-section">
+            <h3>My Message to You:</h3>
+            <p style="font-size: 0.9rem; margin-bottom: 10px; color: #bbb;">(Type your personal message here, or just imagine it!</p>
+            <textarea id="myMessage" placeholder="Write something special here..."></textarea>
+            <button onclick="celebrateAndRead()">Read Aloud & Celebrate</button>
+        </div>
+
+        <div class="gallery">
+            <!-- Add your photos here. Replace src with actual image URLs or file paths -->
+            <div class="photo-frame">
+                <img src="images/bae-1.JPG" alt="Memory 1">
+            </div>
+            <div class="photo-frame">
+                <img src="images/bae-2.JPG" alt="Memory 2">
+            </div>
+            <div class="photo-frame">
+                <img src="images/bae-3.JPG" alt="Memory 3">
+            </div>
+            <div class="photo-frame">
+                <img src="images/bae-4.JPG" alt="Memory 4">
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Forever Yours & Heartfelt Wishes</p>
+    </footer>
+
+    <script>
+        // --- Confetti Logic ---
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const pieces = [];
+        const colors = ['#d4af37', '#ff007f', '#ffffff', '#1a1a2e', '#ffcc00'];
+
+        function createPiece() {
+            return {
+                x: Math.random() * canvas.width,
+                y: -10,
+                size: Math.random() * 10 + 5,
+                color: colors[Math.random() * colors.length],
+                speedY: Math.random() * 3 + 2,
+                speedX: Math.random() * 2 - 1,
+                rotation: Math.random() * 360
+            };
+        }
+
+        for (let i = 0; i < 150; i++) {
+            pieces.push(createPiece());
+        }
+
+        function update() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            pieces.forEach((p, index) => {
+                p.y += p.speedY;
+                p.x += p.speedX;
+                p.rotation += 2;
+
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate(p.rotation * Math.PI / 180);
+                ctx.fillStyle = p.color;
+                ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+                ctx.restore();
+
+                if (p.y > canvas.height) {
+                    pieces[index] = createPiece();
+                }
+            });
+            requestAnimationFrame(update);
+        }
+        update();
+
+        // Handle Resize
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        // --- Text to Speech & Celebration Logic ---
+        function celebrateAndRead() {
+            const text = document.getElementById('myMessage').value;
+            
+            // 1. Play Sound (Optional - using a short beep logic via AudioContext or just visual)
+            // For simplicity, we will trigger more confetti
+            
+            // 2. Create an explosion of confetti
+            for(let i=0; i<50; i++){
+                pieces.push(createPiece());
+                pieces[pieces.length-1].y = canvas.height / 2; // Start from middle
+                pieces[pieces.length-1].speedY = Math.random() * -10 - 5; // Shoot up
+            }
+
+            // 3. Read the text if available
+            if (text.trim() !== "") {
+                const utterance = new SpeechSynthesisUtterance(text + ". Happy Birthday Queen!");
+                utterance.rate = 0.9;
+                utterance.pitch = 1.1;
+                window.speechSynthesis.speak(utterance);
+            } else {
+                // Fallback message if they didn't type anything
+                const fallback = "Happy Birthday to the most beautiful Queen in the world!";
+                const utterance = new SpeechSynthesisUtterance(fallback);
+                window.speechSynthesis.speak(utterance);
+            }
+
+            // Change Header Color briefly
+            document.querySelector('h1').style.color = "#ff007f";
+            setTimeout(() => {
+                document.querySelector('h1').style.color = "#d4af37";
+            }, 1000);
+        }
+
+        // Initial Confetti Burst on Load
+        setTimeout(() => {
+            for(let i=0; i<100; i++){
+                pieces.push(createPiece());
+            }
+        }, 500);
+
+    </script>
+</body>
+</html>
